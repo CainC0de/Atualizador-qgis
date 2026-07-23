@@ -106,6 +106,5 @@ if __name__ == "__main__":
         else:
             options.username = username
     if not options.password:
-        # interactive mode
         options.password = getpass.getpass()
     main(options, args)
