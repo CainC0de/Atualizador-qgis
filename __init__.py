@@ -24,7 +24,6 @@
 """
 
 
-# noinspection PyPep8Naming
 def classFactory(iface):  # pylint: disable=invalid-name
     """Load Atualizar_tabelas_qgis class from file Atualizar_tabelas_qgis.
 
