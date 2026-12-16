@@ -1,12 +1,20 @@
-# Atualizer 2.0
+# Atualizer 2.1
 
-**[Baixar o pacote da equipe para Windows](https://github.com/CainC0de/Atualizador-qgis/raw/refs/heads/main/distribuicao/Atualizer-equipe.zip)**
+**[Baixar Atualizer.zip para instalar no QGIS](https://github.com/CainC0de/Atualizador-qgis/releases/latest/download/Atualizer.zip)**
 
-Extraia o pacote e instale o arquivo interno `Atualizer.zip` pelo gerenciador de complementos do QGIS. O pacote também inclui o configurador e o guia de instalação.
+O Atualizer lê as planilhas de Trichogramma e Pulverização aérea diretamente no QGIS. A configuração e a atualização ficam na barra **Atualizer**.
 
-Plugin para QGIS com uma ação **Atualizar mapa** e uma engrenagem **Configurações do plugin**. O configurador para Windows usa o mesmo arquivo de preferências. Consulte [as instruções de instalação e restauração](LEIA-ME.txt).
+## Instalação e primeiro uso
 
-![Ícone de atualização](mapa.svg) **Atualizar mapa** lê as planilhas salvas, verifica os destinos e mostra um resumo da sincronização. O comando **Ver detalhes** identifica cada alteração por fazenda, talhão, fid, OS e valores anteriores e novos.
+1. Baixe o arquivo **Atualizer.zip** da seção de arquivos do release. Mantenha o ZIP compactado.
+2. No QGIS, acesse **Complementos → Gerenciar e instalar complementos → Instalar a partir do ZIP**. Selecione o arquivo e ative o Atualizer.
+3. Abra o projeto com as camadas Galloibug e Pulverização. Se a barra estiver oculta, ative **Exibir → Barras de ferramentas → Atualizer**.
+4. ![Engrenagem](engrenagem.svg) Em **Configurações do plugin**, selecione os dois arquivos Excel e clique em **Validar e salvar**. O plugin verifica os cabeçalhos das abas BD e guarda os caminhos para as próximas sessões.
+5. ![Mapa](mapa.svg) Salve as alterações no Excel, encerre a edição das camadas e clique em **Atualizar mapa**. Em **Ver detalhes**, confira os talhões, as ordens de serviço e os valores alterados.
+
+**Quem já usa a versão 2.0** pode instalar a nova versão por cima da anterior. Os caminhos salvos para o mesmo usuário do Windows continuam válidos. A partir da versão 2.1, use a engrenagem para trocar as planilhas. Cada pessoa da equipe precisa ter acesso de leitura aos arquivos e de gravação ao GeoPackage.
+
+Consulte o [guia de instalação e restauração](LEIA-ME.txt). O QGIS precisa ter a biblioteca Python `openpyxl` disponível.
 
 ## Dados de entrada
 
@@ -48,16 +56,18 @@ A leitura do Excel roda em uma tarefa do QGIS. O plugin verifica novamente o pro
 | Relatórios e avisos | `logs` e `erros` na pasta do plugin |
 | Alternativa se a pasta do plugin estiver bloqueada | `%LOCALAPPDATA%\Atualizer\logs` ou `erros` |
 
-Cada computador deve usar um perfil com acesso aos arquivos. Para bancos em unidades compartilhadas, coordene as edições e use um único responsável pela atualização por vez. O backup contém todas as tabelas e os relatórios podem conter dados operacionais. Distribua apenas o pacote da equipe.
+Cada computador deve usar um perfil com acesso aos arquivos. Para bancos em unidades compartilhadas, coordene as edições e use um único responsável pela atualização por vez. O backup contém todas as tabelas e os relatórios podem conter dados operacionais. Distribua apenas o arquivo `Atualizer.zip`.
 
 ## Desenvolvimento
 
-A integração foi validada no QGIS 4.2.3 para Windows com Python 3.12 e openpyxl 3.1.5. O código também contempla Qt 5, sem validação nessa versão. Para testar e empacotar no Windows, execute na raiz do repositório com um ambiente Python que inclua Tk.
+A integração foi validada no QGIS 4.2.3 para Windows com Python 3.12 e openpyxl 3.1.5. O código também contempla Qt 5, sem validação nessa versão.
+
+Para testar e empacotar, execute na raiz do repositório.
 
 ```powershell
-python -m pip install openpyxl==3.1.5 pyinstaller==6.22.3
+python -m pip install openpyxl==3.1.5
 python -m unittest discover -s tests -v
 python empacotar.py
 ```
 
-O script gera `dist/Atualizer.zip`, `dist/Configurações do plugin.exe` e `dist/Atualizer-equipe.zip`. Para gerar somente o plugin use `python empacotar.py --somente-plugin`. O ZIP do plugin contém uma lista explícita de módulos e ícones. O instalador do QGIS recebe o ZIP interno. O executável funciona sem um Python separado e não instala dependências no QGIS.
+O empacotamento usa a biblioteca padrão do Python e gera `distribuicao/Atualizer.zip`, pronto para instalação no QGIS. O arquivo contém os módulos do plugin, os ícones, os metadados, o guia e a pasta de erros vazia.

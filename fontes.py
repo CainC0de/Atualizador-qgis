@@ -1,4 +1,4 @@
-"""Configuração compartilhada e leitura das duas abas BD, sem depender do QGIS."""
+"""Preferências do plugin e leitura das duas abas BD."""
 import json
 import math
 import os

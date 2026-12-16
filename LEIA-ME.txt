@@ -1,12 +1,15 @@
-ATUALIZER 2.0   |   Instalação no Windows
+ATUALIZER 2.1   |   Instalação e uso no QGIS
 
-1. Extraia o pacote da equipe em uma pasta. Mantenha Atualizer.zip compactado.
+1. Baixe Atualizer.zip em https://github.com/CainC0de/Atualizador-qgis/releases/latest
+   Mantenha o ZIP compactado. Escolha Atualizer.zip na lista de arquivos do release.
 2. No QGIS, abra Complementos > Gerenciar e instalar complementos > Instalar a partir do ZIP.
-   Selecione Atualizer.zip e ative Atualizer. Se já usava a versão antiga, substitua-a.
+   Selecione Atualizer.zip e ative Atualizer. Ao atualizar da versão 2.0, os caminhos
+   das planilhas são preservados para o mesmo usuário do Windows.
 3. Abra o projeto com as camadas Galloibug e Pulverização do mesmo GeoPackage.
 4. Na engrenagem Configurações do plugin, escolha as duas planilhas e clique em Validar e salvar.
-   Também é possível usar Configurações do plugin.exe com o mesmo usuário do Windows.
+   Repita esse passo apenas se os arquivos mudarem de local ou nome.
 5. Salve as alterações no Excel e encerre a edição das camadas. Clique em Atualizar mapa.
+   Use Ver detalhes para conferir as alterações e os avisos.
 
 A barra Atualizer pode ser reativada em Exibir > Barras de ferramentas.
 A leitura exige openpyxl no Python do QGIS. Testado no QGIS 4.2.3 para Windows.
