@@ -24,12 +24,6 @@
 """
 
 
-def classFactory(iface):  # pylint: disable=invalid-name
-    """Load Atualizar_tabelas_qgis class from file Atualizar_tabelas_qgis.
-
-    :param iface: A QGIS interface instance.
-    :type iface: QgsInterface
-    """
-    #
-    from .atualizer_plugin import Atualizar_tabelas_qgis
-    return Atualizar_tabelas_qgis(iface)
+def classFactory(iface):
+    from .atualizer_plugin import Atualizer
+    return Atualizer(iface)

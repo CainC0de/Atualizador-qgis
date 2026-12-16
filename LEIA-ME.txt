@@ -1,0 +1,29 @@
+ATUALIZER 2.0   |   Instalação no Windows
+
+1. Extraia o pacote da equipe em uma pasta. Mantenha Atualizer.zip compactado.
+2. No QGIS, abra Complementos > Gerenciar e instalar complementos > Instalar a partir do ZIP.
+   Selecione Atualizer.zip e ative Atualizer. Se já usava a versão antiga, substitua-a.
+3. Abra o projeto com as camadas Galloibug e Pulverização do mesmo GeoPackage.
+4. Na engrenagem Configurações do plugin, escolha as duas planilhas e clique em Validar e salvar.
+   Também é possível usar Configurações do plugin.exe com o mesmo usuário do Windows.
+5. Salve as alterações no Excel e encerre a edição das camadas. Clique em Atualizar mapa.
+
+A barra Atualizer pode ser reativada em Exibir > Barras de ferramentas.
+A leitura exige openpyxl no Python do QGIS. Testado no QGIS 4.2.3 para Windows.
+
+O plugin lê a aba BD de cada arquivo e escolhe a safra mais recente.
+A data-limite identifica a OS mais recente por fazenda e talhão. Nos polígonos
+com chave repetida, a área em hectares distingue o destino.
+Para Galloibug, cadastre todas as etapas previstas na coluna OPERAÇÃO antes de atualizar.
+Preencha DATA APLICAÇÃO ao realizar cada etapa. O talhão fica Finalizado quando todas
+as etapas da primeira à última prevista têm data. Datas em branco são pendências.
+A planilha tem prioridade sobre o mapa, inclusive quando remove uma aplicação.
+Na pulverização, com data fica Aplicado e sem data fica Pendente.
+
+O relatório mostra as alterações e os talhões sem correspondência. Os arquivos
+ficam em logs ou erros dentro do plugin. Os backups ficam em %LOCALAPPDATA%\Atualizer\backups.
+Para restaurar, feche o projeto em todas as máquinas, preserve o banco atual e substitua
+o arquivo original por uma cópia do backup com o nome original. Faça isso com o banco
+fechado, sem arquivos auxiliares -wal ou -shm ativos. Em caso de dúvida, contate o responsável
+pelo banco antes de restaurar. A restauração afeta todas as tabelas do GeoPackage.
+Evite edições simultâneas. Em pastas sincronizadas, aguarde o fim da sincronização.

@@ -1,5 +1,0 @@
-<RCC>
-    <qresource prefix="/plugins/atualizer_plugin" >
-        <file>icon.png</file>
-    </qresource>
-</RCC>

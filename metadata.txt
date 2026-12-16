@@ -1,47 +1,19 @@
-# This file contains metadata for your plugin.
-
-# This file should be included when you package your plugin.# Mandatory items:
-
 [general]
 name=Atualizer
-qgisMinimumVersion=3.0
-description=Atualizer é um plugin criado com o intuito de atualizar os dados da tabela de atributos de uma camada usando os dados importados de um tabela do excel.
-version=0.1
-author=Guilherme Guedes Barbosa  -  Jean Carlos Araújo
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+version=2.0.0
+description=Atualiza Galloibug e Pulverização a partir das abas BD do Excel.
+author=Guilherme Guedes Barbosa e Jean Carlos Araújo
 email=guedesguilherme01912@gmail.com
-
-about=Esse plugin foi desenvolvido com o intuito de facilitar a atualização de dados da tabela de atributos de uma camada do qgis usando como base os dados de um planilha do excel. Para usa-lo, o usuario deve importar a planilha para dentro das camadas do qgis arrastando ela e sempre manter a mesma atualizada, atualizando o arquivo fonte no excel e o arquivo no qgis.
-
-tracker=http://bugs
-repository=http://repo
-# End of mandatory metadata
-
-# Recommended items:
-
-hasProcessingProvider=no
-# Uncomment the following line and add your changelog:
-# changelog=
-
-# Tags are comma separated with spaces allowed
-tags=python
-
-homepage=http://homepage
-category=Web
-icon=icon.png
-# experimental flag
-experimental=True
-
-# deprecated flag (applies to the whole plugin, not just a single version)
+about=Sincroniza os atributos do GeoPackage por talhão e OS, cria backup e relata alterações e erros. Requer openpyxl no Python do QGIS.
+repository=https://github.com/CainC0de/Atualizador-qgis
+tracker=https://github.com/CainC0de/Atualizador-qgis/issues
+homepage=https://github.com/CainC0de/Atualizador-qgis
+category=Vector
+icon=mapa.svg
+experimental=False
 deprecated=False
-
-# Since QGIS 3.8, a comma separated list of plugins to be installed
-# (or upgraded) can be specified.
-# Check the documentation for more information.
-# plugin_dependencies=
-
-Category of the plugin: Raster, Vector, Database or Web
-# category=
-
-# If the plugin can run on QGIS Server.
+hasProcessingProvider=no
 server=False
-
